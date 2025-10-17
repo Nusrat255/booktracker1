@@ -1,0 +1,12 @@
+{% extends 'books/base.html' %}
+{% block content %}
+<h2>All Books</h2>
+<ul>
+  {% for book in books %}
+    <li>
+      <a href="{% url 'book_detail' book.pk %}">{{ book.title }}</a>
+      - Average rating: {{ book.average_rating }}
+    </li>
+  {% endfor %}
+</ul>
+{% endblock %}
